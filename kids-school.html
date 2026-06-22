@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kids School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --blue:    #2196F3;
+      --orange:  #FF9800;
+      --pink:    #E91E8C;
+      --green:   #4CAF50;
+      --purple:  #9C27B0;
+      --yellow:  #FFC107;
+      --dark:    #1A1A2E;
+      --gray:    #666;
+      --light-bg:#F7F9FC;
+      --white:   #ffffff;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--dark);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: var(--white);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .nav-brand img { width: 40px; height: 40px; object-fit: contain; }
+    .nav-brand span.brand-kids { color: var(--blue); }
+    .nav-brand span.brand-school { color: var(--orange); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links li:nth-child(1) a { color: var(--blue); }
+    .nav-links li:nth-child(2) a { color: var(--orange); }
+    .nav-links li:nth-child(3) a { color: var(--pink); }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: currentColor;
+      transition: width 0.25s;
+      border-radius: 2px;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    .btn-contact {
+      background: var(--orange);
+      color: #fff !important;
+      border: none;
+      padding: 10px 26px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(33,150,243,0.35);
+    }
+    .btn-contact:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(33,150,243,0.45);
+    }
+
+    /* ── Hero / Banner ── */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 40px;
+      min-height: calc(100vh - 110px);
+    }
+    .hero-content { order: 1; }
+    .hero-image  { order: 2; text-align: center; }
+
+    .hero-label {
+      display: inline-block;
+      background: #FFF3E0;
+      color: var(--orange);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 .h1-blue   { color: var(--blue); }
+    .hero h1 .h1-orange { color: var(--orange); }
+    .hero h1 .h1-pink   { color: var(--pink); }
+
+    .hero p {
+      color: var(--gray);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 460px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--dark);
+      color: #fff;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 6px 20px rgba(33,150,243,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(33,150,243,0.45);
+    }
+
+    .hero-image img {
+      max-height: 480px;
+      margin: 0 auto;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.12));
+      animation: float 3.5s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-14px); }
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 40px;
+    }
+    .stat-badge {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 14px 20px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.09);
+      text-align: center;
+    }
+    .stat-badge .num {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      display: block;
+    }
+    .stat-badge .lbl { font-size: 0.75rem; color: var(--gray); font-weight: 600; }
+    .stat-badge:nth-child(1) .num { color: var(--blue); }
+    .stat-badge:nth-child(2) .num { color: var(--orange); }
+    .stat-badge:nth-child(3) .num { color: var(--pink); }
+
+    /* Standard Curriculum  */
+    .curriculum {
+      background-image: url('assets/bg.png');
+      background-size: cover;
+      background-position: center;
+      background-color: var(--light-bg);
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .section-label {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .section-title .t-blue   { color: var(--blue); }
+    .section-title .t-orange { color: var(--orange); }
+    .section-title .t-pink   { color: var(--pink); }
+    .section-subtitle {
+      color: var(--gray);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 48px;
+      line-height: 1.7;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+}
+
+    .curr-card {
+      border-radius: 24px;
+      padding: 36px 28px 28px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.09);
+      text-align: center;
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+}
+    .curr-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .curr-card img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      margin: 0 auto 20px;
+    }
+    .curr-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .curr-card:nth-child(1) h3 { color: var(--blue); }
+    .curr-card:nth-child(2) h3 { color: #E65100; }
+    .curr-card:nth-child(3) h3 { color: var(--pink); }
+
+    .curr-card p {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .read-more {
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+    .curr-card:nth-child(1) .read-more { color: var(--blue); }
+    .curr-card:nth-child(2) .read-more { color: #E65100; }
+    .curr-card:nth-child(3) .read-more { color: var(--pink); }
+    .read-more:hover { gap: 10px; }
+
+    /* Arrow buttons */
+    .arrow-btns {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 48px;
+    }
+    .arrow-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2.5px solid var(--blue);
+      background: var(--white);
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+    .arrow-btn:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* ── Our Stories ── */
+    .stories {
+  position: relative;
+  padding: 80px 24px;
+  background-image: url('assets/bg.png');
+  background-size: cover;
+  background-position: center;
+  background-color: var(--light-bg);
+  overflow: hidden;
+}
+.stories::before {
+  display: none;  
+}
+.stories .section-label { color: var(--blue); } 
+.stories .section-title { color: var(--dark); } 
+.stories .section-subtitle { color: var(--gray); }
+
+    .stories-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .story-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      width: 200px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+
+    .story-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+    }
+    .story-card-img {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+    }
+    .story-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .story-card:hover .story-card-img img { transform: scale(1.07); }
+
+    .stories-cta {
+      text-align: center;
+      margin-top: 48px;
+      position: relative;
+      z-index: 1;
+    }
+    .story-date {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--orange);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.72rem;
+      padding: 5px 14px;
+      border-radius: 50px;
+      white-space: nowrap;
+      z-index: 2;
+      box-shadow: 0 3px 10px rgba(255,152,0,0.4);
+    }
+
+    .story-body {
+      padding: 24px 14px 16px;
+    }
+    .story-body h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .story-body p {
+      font-size: 0.78rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--blue);
+      color: rgba(255,255,255,0.8);
+      padding: 60px 24px 32px;
+    }
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .footer-brand img { width: 36px; height: 36px; object-fit: contain; }
+    .footer-brand .brand-kids   { color: var(--blue); }
+    .footer-brand .brand-school { color: var(--orange); }
+    .footer-about { font-size: 0.9rem; line-height: 1.75; color: rgba(255,255,255,0.55); }
+
+    .footer-col h5 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      color: rgba(255,255,255,0.55);
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--orange); }
+
+    .social-icons {
+      display: flex;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .social-icons a:hover {transform: translateY(-3px); }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 32px 24px 40px;
+        min-height: auto;
+        text-align: center;
+      }
+      .hero-content { order: 2; }
+      .hero-image   { order: 1; }
+      .hero p       { margin: 0 auto 32px; }
+      .hero-stats   { justify-content: center; }
+      .footer-grid  { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .btn-contact { display: none; }
+
+      /* Mobile nav open state */
+      .nav-mobile-open .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 72px; left: 0; right: 0;
+        background: #fff;
+        padding: 20px 24px;
+        gap: 16px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        z-index: 100;
+      }
+      .nav-mobile-open .btn-contact { display: block; }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+  
+      .curr-card { 
+       width: 92%; 
+       max-width: 360px; 
+    }
+
+      .stories-grid { flex-direction: column; align-items: center; gap: 16px; }
+      .story-card   { width: 92%; max-width: 360px; }
+      .arrow-btns { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .story-card { width: calc(50% - 8px); }
+      .stat-badge { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav id="mainNav">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <img src="assets/logo.png" alt="Kids School Logo" />
+        <span class="brand-school">School</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#admission">Admission</a></li>
+      </ul>
+
+      <button class="btn-contact" onclick="alert('Contact us at: kidsschool@example.com')">Contact</button>
+
+    </div>
+  </nav>
+
+  <!-- ── Hero Banner ── -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1><span>Empowering</span> <span>students from small age</span> <span>towards vision</span></h1>
+      <p> With the Courage, confidence, Creativity and Compassion to make their Unique Contribution in a Diverse and Dynamic World.</p>
+      <a href="#curriculum" class="btn-primary">Enroll Now</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="assets/hero-kids.png" alt="Happy child in superhero costume" />
+    </div>
+  </section>
+
+  <!-- ── Standard Curriculum ── -->
+  <section class="curriculum" id="curriculum">
+
+    <h1>Standard Curriculum</h1>
+
+    <div class="cards-grid">
+      <div class="curr-card">
+        <img src="assets/kinder.png" alt="Kindergarten" />
+        <h3>Kinder (3-6) Years</h3>
+        <p>Playful learning experiences that build strong foundational skills through creativity, exploration, and social development.</p>
+        <a href="#" class="read-more">Read More</a>
+      </div>
+
+      <div class="curr-card">
+        <img src="assets/elementary.png" alt="Elementary" />
+        <h3>Elementary School</h3>
+        <p>Core academics paired with arts, sports, and STEM activities to foster well-rounded growth for children ages 6–11.</p>
+        <a href="#" class="read-more">Read More</a>
+      </div>
+
+      <div class="curr-card">
+        <img src="assets/middle.png" alt="Middle School" />
+        <h3>Middle (10-16) Years</h3>
+        <p>Rigorous academics and leadership programs that prepare students for high school and build real-world skills.</p>
+        <a href="#" class="read-more">Read More</a>
+      </div>
+    </div>
+
+    <!-- Arrow buttons (hidden on mobile) -->
+    <div class="arrow-btns">
+      <button class="arrow-btn" aria-label="Previous">&#8592;</button>
+      <button class="arrow-btn" aria-label="Next">&#8594;</button>
+    </div>
+  </section>
+
+
+   <!-- our stories -->
+  <section class="stories" id="stories">
+      <h1>Our Stories</h1>
+
+    <div class="stories-grid" style="position:relative;z-index:1;">
+
+      <div class="story-card">
+        <div class="story-card-img">
+          <img src="assets/story-1.png" alt="Story 1" />
+          <span class="story-date">Jan 10, 2025</span>
+        </div>
+        <div class="story-body">
+          <h4>Sibling Bond Day at Our School</h4>
+          <p>Our students celebrated the joy of togetherness in a special sibling day event.</p>
+        </div>
+      </div>
+
+      <div>
+        <div class="story-card">
+          <div class="story-card-img">
+            <img src="assets/story-2.png" alt="Story 2" />
+            <span class="story-date">December 19, 2019</span>
+          </div>
+          <div class="story-body">
+          <p>Find out if a school fits the family's needs</p>
+          </div>
+        </div>
+
+        <div class="story-card">
+          <div class="story-card-img">
+            <img src="assets/story-3.png" alt="Story 3" />
+            <span class="story-date">November 19, 2019</span>
+          </div>
+          <div class="story-body">
+            <p>Summer math & literacy centres for kids</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="story-card">
+          <div class="story-card-img">
+            <img src="assets/story-4.png" alt="Story 4" />
+            <span class="story-date">September 10, 2019</span>
+          </div>
+          <div class="story-body">
+            <p>Classroom management techniques for new tutors</p>
+          </div>
+        </div>
+
+        <div class="story-card">
+          <div class="story-card-img">
+            <img src="assets/story-5.png" alt="Story 5" />
+            <span class="story-date">July 19, 2019</span>
+          </div>
+          <div class="story-body">
+            <p>Conversation rhymes improve kids listening</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="stories-cta">
+      <a href="#curriculum" class="btn-primary">View All</a>
+    </div>
+
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-grid">
+
+      <div>
+        <div class="footer-brand">
+          <img src="assets/logo.png" alt="Logo" />
+          <span><span>Kids</span> <span >Education</span></span>
+        </div>
+        <p class="footer-about">Kids School is dedicated to nurturing the next generation of curious, compassionate, and capable learners.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>About School</h5>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Facilities</a></li>
+          <li><a href="#">Admission</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Keep In Touch</h5>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><img src="assets/fb.png" alt="Facebook" /></a>
+          <a href="#" aria-label="Dribbble"><img src="assets/dribble.png" alt="Dribbble" /></a>
+          <a href="#" aria-label="Twitter"><img src="assets/twitter.png" alt="Twitter" /></a>
+          <a href="#" aria-label="Google+"><img src="assets/google+.png" alt="Google+" /></a>
+        </div>
+      </div>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
